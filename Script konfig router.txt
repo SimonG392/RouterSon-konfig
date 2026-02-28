@@ -1,0 +1,61 @@
+Enable
+Configure terminal
+No ip domain-lookup 
+Hostname RouterSon
+Banner motd ”RouterSon kun for autoriserede brugere 
+
+ 
+Security passwords min-length 8
+Login block-for 300 attempts 3 within 60
+Enable secret Redbirds
+Service password-encryption
+Ip domain-name Opgave.dk
+Crypto key generate rsa 
+2048
+IP SSH version 2
+Username RouterSon secret Blackbird
+
+Line vty 0 15
+Transport input SSH
+Login local
+Exec-timeout 4 0
+Logging synchronous
+Exit
+
+Line console 0
+Login local
+Logging synchronous
+Exec-timeout 4 0
+Exit
+
+
+Ipv6 unicast-routing
+Int g0/0/0
+Description SonLan
+Ip address 192.168.40.1 255.255.255.192
+No shut
+Ipv6 address 2001:db8:6ae2:1::1/64
+Ipv6 address FE80::1 link-local
+Int g0/0/1
+Description SonWan
+Ip address 192.168.40.145 255.255.255.248
+No shut
+Ipv6 address 2001:db8:6ae2:10::1/64
+Ipv6 address fe80::1 link-local
+Exit
+
+Router rip
+Version 2
+No auto-summary
+Network 192.168.40.0
+Ipv6 router rip Opgave
+Int g0/0/0
+Ipv6 rip Opgave enable
+Int g0/0/1
+Ipv6 rip Opgave enable
+End
+
+WR
+Copy running-config tftp
+192.168.40.5
+RouterSonConfig
